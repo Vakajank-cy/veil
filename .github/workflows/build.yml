@@ -50,21 +50,26 @@ jobs:
         run: |
           npm ci
           npx electron-builder --win --publish never
+      - name: Read the version
+        id: v
+        shell: bash
+        run: echo "version=$(node -p "require('./desktop/package.json').version")" >> "$GITHUB_OUTPUT"
       - name: Make the installer (Nova Setup)
         if: runner.os == 'Windows'
         uses: Vakajank-cy/nova-setup@main
         with:
           name: Veil
-          version: "1.1.6"
+          version: ${{ steps.v.outputs.version }}
           dir: desktop/dist/win-unpacked
           exe: Veil.exe
-          out: desktop/dist/Veil-Setup-1.1.6-Windows.exe
+          out: desktop/dist/Veil-Setup-${{ steps.v.outputs.version }}-Windows.exe
           icon: desktop/assets/icon.png
           id: com.vakajank.veil
           accent: "#5b8cff"
           accent2: "#22d3a6"
           description: "Your own VPN with a built-in ad blocker."
           description-lt: "Tavo paties VPN su įmontuotu reklamų blokatoriumi."
+          description-ru: "Твой собственный VPN со встроенным блокировщиком рекламы."
           url: https://github.com/${{ github.repository }}
           data: "%APPDATA%\\Veil"
       - name: Sign the Windows files (when SignPath is set up)
