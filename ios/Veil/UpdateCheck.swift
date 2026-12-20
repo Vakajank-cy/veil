@@ -44,18 +44,19 @@ final class UpdateCheck: ObservableObject {
 struct UpdateAlert: ViewModifier {
     @StateObject private var u = UpdateCheck()
     @Environment(\.openURL) private var openURL
-    private var lt: Bool { Locale.preferredLanguages.first?.hasPrefix("lt") ?? false }
+    private var lt: Bool { phoneLang == "lt" }
+    private var ru: Bool { phoneLang == "ru" }
 
     func body(content: Content) -> some View {
         content
             .task { await u.run() }
-            .alert(lt ? "Yra nauja Veil versija: \(u.latest ?? "")" : "Veil \(u.latest ?? "") is available",
+            .alert(lt ? "Yra nauja Veil versija: \(u.latest ?? "")" : ru ? "Есть новая версия Veil: \(u.latest ?? "")" : "Veil \(u.latest ?? "") is available",
                    isPresented: Binding(get: { u.latest != nil }, set: { if !$0 { u.latest = nil } })) {
-                Button(lt ? "Atsisiųsti" : "Download") { if let p = u.page { openURL(p) }; u.latest = nil }
-                Button(lt ? "Praleisti" : "Skip", role: .destructive) { u.skip() }
-                Button(lt ? "Vėliau" : "Later", role: .cancel) { u.latest = nil }
+                Button(lt ? "Atsisiųsti" : ru ? "Скачать" : "Download") { if let p = u.page { openURL(p) }; u.latest = nil }
+                Button(lt ? "Praleisti" : ru ? "Пропустить" : "Skip", role: .destructive) { u.skip() }
+                Button(lt ? "Vėliau" : ru ? "Позже" : "Later", role: .cancel) { u.latest = nil }
             } message: {
-                Text(lt ? "Atsisiųskite naują .ipa ir įdiekite ją taip pat, kaip pirmą kartą." : "Download the new .ipa and install it the same way as the first time.")
+                Text(lt ? "Atsisiųskite naują .ipa ir įdiekite ją taip pat, kaip pirmą kartą." : ru ? "Скачайте новый .ipa и установите его так же, как в первый раз." : "Download the new .ipa and install it the same way as the first time.")
             }
     }
 }

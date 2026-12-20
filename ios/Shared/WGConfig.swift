@@ -88,10 +88,68 @@ struct WGConfig {
     }
 }
 
-/// Simple two-language strings (Lithuanian when the phone is set to Lithuanian).
+/// Simple strings in three languages: Lithuanian or Russian when the phone uses them, else English.
+let RU_STRINGS: [String: String] = [
+    "0 B/s": "0 Б/с",
+    "Add a server first.": "Сначала добавь сервер.",
+    "Add a server to start": "Добавь сервер, чтобы начать",
+    "Add a server": "Добавить сервер",
+    "Add": "Добавить",
+    "Cancel": "Отмена",
+    "Close": "Закрыть",
+    "Connecting…": "Подключение…",
+    "DOWNLOAD": "ЗАГРУЗКА",
+    "Data through Veil: ": "Данных через Veil: ",
+    "Delete": "Удалить",
+    "Edit": "Изменить",
+    "Name (for example Home)": "Название (например, Дом)",
+    "Name": "Название",
+    "No server yet": "Сервера пока нет",
+    "Not protected": "Не защищено",
+    "Open a .conf file": "Открыть файл .conf",
+    "Paste the config": "Вставить конфигурацию",
+    "Point the camera at the Veil QR code": "Наведи камеру на QR-код Veil",
+    "Protected": "Защищено",
+    "Reaching your server": "Подключаемся к твоему серверу",
+    "Remove this server?": "Удалить этот сервер?",
+    "Remove": "Удалить",
+    "SERVER": "СЕРВЕР",
+    "SESSION": "СЕАНС",
+    "Save": "Сохранить",
+    "Scan a QR code": "Сканировать QR-код",
+    "Server ": "Сервер ",
+    "Server added": "Сервер добавлен",
+    "Servers": "Серверы",
+    "Settings · Language": "Настройки · Язык",
+    "Tap to connect": "Нажми, чтобы подключиться",
+    "The server is not answering yet. Check that it is running and the port is open.": "Сервер пока не отвечает. Проверь, что он включён и порт открыт.",
+    "This QR code is not a VPN config.": "Этот QR-код — не конфигурация VPN.",
+    "This is not a valid WireGuard config": "Это неверная конфигурация WireGuard",
+    "UPLOAD": "ОТДАЧА",
+    "Veil is a free, open-source VPN app built on WireGuard.": "Veil — бесплатное VPN-приложение с открытым кодом на основе WireGuard.",
+    "Version ": "Версия ",
+    "Disconnecting…": "Отключение…",
+    "Done": "Готово",
+    "For example Home": "Например, Дом",
+    "Config": "Конфигурация",
+    "Rename": "Переименовать",
+    "The camera is not available.": "Камера недоступна.",
+    "This is not a WireGuard config.": "Это не конфигурация WireGuard.",
+    "A VPN app must be signed with an Apple Developer account to connect.": "Чтобы VPN-приложение могло подключаться, оно должно быть подписано аккаунтом Apple Developer.",
+    "A free, open-source VPN app built on WireGuard. Your traffic goes encrypted through your own server.": "Бесплатное VPN-приложение с открытым кодом на основе WireGuard. Твой трафик идёт в зашифрованном виде через твой собственный сервер."
+]
+var phoneLang: String {
+    let l = Locale.preferredLanguages.first ?? "en"
+    if l.hasPrefix("lt") { return "lt" }
+    if l.hasPrefix("ru") || l.hasPrefix("uk") || l.hasPrefix("be") { return "ru" }
+    return "en"
+}
 func L(_ en: String, _ lt: String) -> String {
-    let lang = Locale.preferredLanguages.first ?? "en"
-    return lang.hasPrefix("lt") ? lt : en
+    switch phoneLang {
+    case "lt": return lt
+    case "ru": return RU_STRINGS[en] ?? en
+    default: return en
+    }
 }
 
 enum Veil {

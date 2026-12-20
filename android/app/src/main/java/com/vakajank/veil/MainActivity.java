@@ -394,8 +394,8 @@ public class MainActivity extends Activity {
 
     void showSettings() {
         String lang = getSharedPreferences("veil", MODE_PRIVATE).getString("language", "auto");
-        String[] opts = {"Auto", "English", "Lietuvių"};
-        int sel = lang.equals("en") ? 1 : lang.equals("lt") ? 2 : 0;
+        String[] opts = {"Auto", "English", "Lietuvių", "Русский"};
+        int sel = lang.equals("en") ? 1 : lang.equals("lt") ? 2 : lang.equals("ru") ? 3 : 0;
         String msg = t("Data through Veil: ", "Duomenų per Veil: ") + bytes(a.totalBytes()) + "\n"
                 + t("Version ", "Versija ") + BuildConfigVersion() + "\n\n"
                 + t("Veil is a free, open-source VPN app built on WireGuard.", "Veil yra nemokama atviro kodo VPN programėlė, sukurta su WireGuard.")
@@ -404,7 +404,7 @@ public class MainActivity extends Activity {
         info.setPadding(dp(24), dp(4), dp(24), dp(8));
         new AlertDialog.Builder(this).setTitle(t("Settings · Language", "Nustatymai · Kalba"))
                 .setSingleChoiceItems(opts, sel, (d, w) -> {
-                    getSharedPreferences("veil", MODE_PRIVATE).edit().putString("language", w == 1 ? "en" : w == 2 ? "lt" : "auto").apply();
+                    getSharedPreferences("veil", MODE_PRIVATE).edit().putString("language", w == 1 ? "en" : w == 2 ? "lt" : w == 3 ? "ru" : "auto").apply();
                     d.dismiss();
                     recreate();
                 })

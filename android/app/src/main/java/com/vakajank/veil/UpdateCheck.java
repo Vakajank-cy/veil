@@ -60,14 +60,15 @@ final class UpdateCheck {
                 final String url = apk != null ? apk : page;
                 act.runOnUiThread(() -> {
                     if (act.isFinishing()) return;
-                    boolean lt = Locale.getDefault().getLanguage().equals("lt");
+                    String lg = VeilApp.lang(); boolean lt = lg.equals("lt"), ru = lg.equals("ru");
                     new AlertDialog.Builder(act)
-                        .setTitle(lt ? "Yra nauja Veil versija: " + latest : "Veil " + latest + " is available")
+                        .setTitle(lt ? "Yra nauja Veil versija: " + latest : ru ? "Есть новая версия Veil: " + latest : "Veil " + latest + " is available")
                         .setMessage(lt ? "Dabar turite " + current + ". Atsisiųskite naują versiją ir įdiekite ją ant esamos – serveriai išliks."
+                                       : ru ? "У вас " + current + ". Скачайте новую версию и установите её поверх этой – серверы сохранятся."
                                        : "You have " + current + ". Download the new version and install it over this one – your servers stay.")
-                        .setPositiveButton(lt ? "Atsisiųsti" : "Download", (d, w) -> act.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))))
-                        .setNegativeButton(lt ? "Vėliau" : "Later", null)
-                        .setNeutralButton(lt ? "Praleisti" : "Skip", (d, w) -> p.edit().putString("skip", latest).apply())
+                        .setPositiveButton(lt ? "Atsisiųsti" : ru ? "Скачать" : "Download", (d, w) -> act.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))))
+                        .setNegativeButton(lt ? "Vėliau" : ru ? "Позже" : "Later", null)
+                        .setNeutralButton(lt ? "Praleisti" : ru ? "Пропустить" : "Skip", (d, w) -> p.edit().putString("skip", latest).apply())
                         .show();
                 });
             } catch (Exception ignored) { }

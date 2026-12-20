@@ -24,7 +24,7 @@
 - **Easy setup**: add a server by opening a WireGuard `.conf` file, opening or pasting a **QR code** picture, dropping
   a file on the window, or pasting the config text. On Android you can scan the QR code with the camera.
 - **Tray / menu bar icon** on desktop, and a **Quick Settings tile** on Android to turn the VPN on and off.
-- **English and Lithuanian**.
+- **English, Lithuanian and Russian**.
 - **Private by design**: server configs are encrypted with the system's secure storage on desktop, and Veil has no
   accounts, no tracking and no servers of its own.
 

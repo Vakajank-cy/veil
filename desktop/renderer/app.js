@@ -26,6 +26,7 @@ const T = {
     confirmRemove: 'Pašalinti šį serverį?', rename: 'Naujas pavadinimas', fullTunnel: 'Visas srautas', splitTunnel: 'Dalis srauto',
     noHandshake: 'Serveris dar neatsako. Patikrink, ar jis įjungtas ir ar atidarytas portas.',
   },
+  ru: {"notProtected": "Не защищено", "tapConnect": "Нажми, чтобы подключиться", "connecting": "Подключение…", "reaching": "Подключаемся к твоему серверу", "protected": "Защищено", "noServer": "Сервера пока нет", "addFirst": "Добавь сервер, чтобы начать", "down": "Загрузка", "up": "Отдача", "session": "Этот сеанс", "server": "Сервер", "servers": "Серверы", "done": "Готово", "addServer": "Добавить сервер", "cancel": "Отмена", "addHint": "Открой файл WireGuard .conf или картинку с QR-кодом, перетащи сюда или вставь текст конфигурации.", "name": "Название", "config": "Конфигурация", "openFile": "Открыть файл или QR", "save": "Добавить", "settings": "Настройки", "language": "Язык", "totalData": "Данных через Veil", "version": "Версия", "checkUpdates": "Проверить обновления", "about": "Veil — бесплатное VPN-приложение с открытым кодом на основе WireGuard. Твой трафик идёт в зашифрованном виде через твой собственный сервер.", "added": "Сервер добавлен", "removed": "Сервер удалён", "noQR": "На картинке не найден QR-код.", "confirmRemove": "Удалить этот сервер?", "rename": "Новое название", "fullTunnel": "Весь трафик", "splitTunnel": "Часть трафика", "noHandshake": "Сервер пока не отвечает. Проверь, что он включён и порт открыт."},
 };
 
 let lang = 'en';
@@ -306,7 +307,8 @@ $('langSelect').addEventListener('change', async () => {
 let autoLang = 'en';
 (async function init() {
   const s = await window.veil.getSettings();
-  autoLang = (s.locale || '').toLowerCase().startsWith('lt') ? 'lt' : 'en';
+  const loc = (s.locale || '').toLowerCase();
+  autoLang = loc.startsWith('lt') ? 'lt' : /^(ru|uk|be)/.test(loc) ? 'ru' : 'en';
   lang = s.language === 'auto' ? autoLang : s.language;
   selected = s.selected;
   $('langSelect').value = s.language;

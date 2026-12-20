@@ -43,13 +43,73 @@ public class VeilApp extends Application {
         backend = new GoBackend(this);
     }
 
-    public static boolean lt() {
+    /** "en", "lt" or "ru": the setting, or the phone's language when "auto". */
+    public static String lang() {
         SharedPreferences p = app.getSharedPreferences("veil", MODE_PRIVATE);
         String l = p.getString("language", "auto");
-        if (l.equals("auto")) return Locale.getDefault().getLanguage().equals("lt");
-        return l.equals("lt");
+        if (l.equals("auto")) {
+            String d = Locale.getDefault().getLanguage();
+            return d.equals("lt") ? "lt" : (d.equals("ru") || d.equals("uk") || d.equals("be")) ? "ru" : "en";
+        }
+        return l;
     }
-    public static String t(String en, String lt) { return lt() ? lt : en; }
+    public static boolean lt() { return lang().equals("lt"); }
+    static final java.util.HashMap<String, String> RU = new java.util.HashMap<>();
+    static {
+        RU.put("0 B/s", "0 Б/с");
+        RU.put("Add a server first.", "Сначала добавь сервер.");
+        RU.put("Add a server to start", "Добавь сервер, чтобы начать");
+        RU.put("Add a server", "Добавить сервер");
+        RU.put("Add", "Добавить");
+        RU.put("Cancel", "Отмена");
+        RU.put("Close", "Закрыть");
+        RU.put("Connecting…", "Подключение…");
+        RU.put("DOWNLOAD", "ЗАГРУЗКА");
+        RU.put("Data through Veil: ", "Данных через Veil: ");
+        RU.put("Delete", "Удалить");
+        RU.put("Edit", "Изменить");
+        RU.put("Name (for example Home)", "Название (например, Дом)");
+        RU.put("Name", "Название");
+        RU.put("No server yet", "Сервера пока нет");
+        RU.put("Not protected", "Не защищено");
+        RU.put("Open a .conf file", "Открыть файл .conf");
+        RU.put("Paste the config", "Вставить конфигурацию");
+        RU.put("Point the camera at the Veil QR code", "Наведи камеру на QR-код Veil");
+        RU.put("Protected", "Защищено");
+        RU.put("Reaching your server", "Подключаемся к твоему серверу");
+        RU.put("Remove this server?", "Удалить этот сервер?");
+        RU.put("Remove", "Удалить");
+        RU.put("SERVER", "СЕРВЕР");
+        RU.put("SESSION", "СЕАНС");
+        RU.put("Save", "Сохранить");
+        RU.put("Scan a QR code", "Сканировать QR-код");
+        RU.put("Server ", "Сервер ");
+        RU.put("Server added", "Сервер добавлен");
+        RU.put("Servers", "Серверы");
+        RU.put("Settings · Language", "Настройки · Язык");
+        RU.put("Tap to connect", "Нажми, чтобы подключиться");
+        RU.put("The server is not answering yet. Check that it is running and the port is open.", "Сервер пока не отвечает. Проверь, что он включён и порт открыт.");
+        RU.put("This QR code is not a VPN config.", "Этот QR-код — не конфигурация VPN.");
+        RU.put("This is not a valid WireGuard config", "Это неверная конфигурация WireGuard");
+        RU.put("UPLOAD", "ОТДАЧА");
+        RU.put("Veil is a free, open-source VPN app built on WireGuard.", "Veil — бесплатное VPN-приложение с открытым кодом на основе WireGuard.");
+        RU.put("Version ", "Версия ");
+        RU.put("Disconnecting…", "Отключение…");
+        RU.put("Done", "Готово");
+        RU.put("For example Home", "Например, Дом");
+        RU.put("Config", "Конфигурация");
+        RU.put("Rename", "Переименовать");
+        RU.put("The camera is not available.", "Камера недоступна.");
+        RU.put("This is not a WireGuard config.", "Это не конфигурация WireGuard.");
+        RU.put("A VPN app must be signed with an Apple Developer account to connect.", "Чтобы VPN-приложение могло подключаться, оно должно быть подписано аккаунтом Apple Developer.");
+        RU.put("A free, open-source VPN app built on WireGuard. Your traffic goes encrypted through your own server.", "Бесплатное VPN-приложение с открытым кодом на основе WireGuard. Твой трафик идёт в зашифрованном виде через твой собственный сервер.");
+    }
+    public static String t(String en, String lt) {
+        String l = lang();
+        if (l.equals("lt")) return lt;
+        if (l.equals("ru")) { String r = RU.get(en); return r != null ? r : en; }
+        return en;
+    }
 
     // ---------- servers ----------
     public static class Server {

@@ -28,8 +28,11 @@ const LT = {
   'actHint': 'Paskutinės svetainės, kurias įrenginys bandė pasiekti. Raudonos – užblokuotos.', 'blocked': 'užblokuota', 'listUrl': 'Sąrašo adresas (hosts arba domenų sąrašas):',
   'adsOffFor': 'Reklamų blokavimas išjungtas šiam įrenginiui',
 };
-let lang = (localStorage.getItem('lang') || (navigator.language || '').slice(0, 2)) === 'lt' ? 'lt' : 'en';
-const t = (k) => (lang === 'lt' ? LT[k] : null) || ({
+const RU = {"Settings": "Настройки", "Status": "Состояние", "Devices online": "Устройств онлайн", "Data": "Данные", "Address": "Адрес", "Devices": "Устройства", "Add device": "Добавить устройство", "Name": "Название", "VPN address": "VPN-адрес", "Last seen": "Последний раз", "footer": "Телефоны и компьютеры подключаются через приложение Veil (Android, Windows, Mac) или бесплатное приложение WireGuard (iPhone). Держи этот компьютер включённым и подключённым к интернету.", "Add a device": "Добавить устройство", "addHint": "Дай название, которое узнаешь, например «Телефон Вакариса».", "Cancel": "Отмена", "Create": "Создать", "qrHint": "Открой приложение Veil (или WireGuard на iPhone), выбери «Добавить сервер» и отсканируй этот код. На компьютере скачай файл и открой его в Veil.", "Copy text": "Копировать текст", "Download .conf": "Скачать .conf", "Done": "Готово", "Start with Windows": "Запускать вместе с Windows", "autostartHint": "Veil Server тихо запустится при входе в Windows.", "Open the port automatically (UPnP)": "Открывать порт автоматически (UPnP)", "upnpHint": "Просит роутер перенаправить порт VPN на этот компьютер.", "Server address for devices": "Адрес сервера для устройств", "hostHint": "Оставь пустым, чтобы использовался твой публичный IP. Здесь можно указать имя динамического DNS.", "Stop server": "Остановить сервер", "Save": "Сохранить", "Running": "Работает", "online": "онлайн", "never": "никогда", "just now": "только что", "min ago": "мин. назад", "h ago": "ч назад", "Show QR": "Показать QR", "Remove": "Удалить", "Pause": "Приостановить", "Resume": "Включить", "paused": "приостановлено", "noDevices": "Устройств пока нет. Нажми «Добавить устройство».", "Copied": "Скопировано", "Saved": "Сохранено", "confirmRemove": "Удалить это устройство? Оно больше не сможет подключиться.", "confirmQuit": "Остановить VPN-сервер? Все устройства отключатся.", "Stopped": "Остановлено. Это окно можно закрыть.", "Server stopped": "Сервер остановлен", "upnpOk": "Роутер автоматически открыл порт", "upnpOkText": "Устройства могут подключаться откуда угодно по адресу", "portTitle": "Нужно открыть порт на роутере", "portIntro": "Роутер не открыл порт автоматически. Сделай это один раз:", "portStep1": "Открой страницу роутера", "portStep2": "Найди «Port Forwarding» или «NAT» (Zyxel: Network Setting → NAT).", "portStep3": "Добавь правило: протокол UDP, внешний и внутренний порт", "portStep4": "внутренний IP (этот компьютер)", "portStep5": "Сохрани. Потом выключи Wi-Fi на телефоне и попробуй подключиться через мобильный интернет.", "noIp": "Не удалось определить публичный IP. Проверь подключение к интернету.", "uptime": "работает с", "version": "версия", "updateAvail": "Есть новая версия", "updateBtn": "Обновить", "updating": "Обновление… сервер скоро снова заработает", "updateFail": "Не удалось обновить", "updatePage": "Скачать", "Ad blocker": "Блокировщик рекламы", "ads and trackers blocked": "заблокировано рекламы и трекеров", "Block lists": "Списки блокировки", "Update lists now": "Обновить списки сейчас", "Add a list…": "Добавить список…", "Most blocked": "Чаще всего блокируется", "Always allow (one site per line)": "Всегда разрешать (один сайт на строку)", "Always block (one site per line)": "Всегда блокировать (один сайт на строку)", "Save lists": "Сохранить списки", "abOn": "Включён для всех устройств", "abOff": "Выключен", "abSub": "блокируемых адресов", "abLoading": "загружаются списки…", "names": "адресов", "updated": "обновлено", "nothingYet": "Пока ничего не заблокировано.", "Ads": "Блокировать рекламу", "Usage": "Данные", "Activity": "Активность", "usageInfo": "За 30 дней", "received": "получено", "sent": "отправлено", "today": "сегодня", "total": "всего", "actHint": "Последние сайты, которые устройство пыталось открыть. Красные заблокированы.", "blocked": "заблокировано", "listUrl": "Адрес списка (hosts или список доменов):", "adsOffFor": "Блокировка рекламы для этого устройства выключена"};
+const LANGS = ['en', 'lt', 'ru'];
+let lang = (() => { const v = localStorage.getItem('lang') || (navigator.language || '').slice(0, 2).toLowerCase(); return v === 'lt' ? 'lt' : ['ru', 'uk', 'be'].includes(v) ? 'ru' : 'en'; })();
+const LOCALE = () => ({ lt: 'lt-LT', ru: 'ru-RU' }[lang]);
+const t = (k) => (lang === 'lt' ? LT[k] : lang === 'ru' ? RU[k] : null) || ({
   footer: 'Phones and computers connect with the Veil app (Android, Windows, Mac) or the free WireGuard app (iPhone). Keep this computer on and connected to the internet.',
   addHint: 'Give it a name you will recognise, for example “Vakaris phone”.', qrHint: 'Open the Veil app (or WireGuard on iPhone), choose “Add a server”, then scan this code. On a computer, download the file and open it in Veil.',
   autostartHint: 'Veil Server starts quietly when you log in.', upnpHint: 'Asks your router to forward the VPN port to this computer.',
@@ -48,11 +51,11 @@ const t = (k) => (lang === 'lt' ? LT[k] : null) || ({
 
 function applyLang() {
   document.documentElement.lang = lang;
-  $('langBtn').textContent = lang === 'lt' ? 'EN' : 'LT';
+  $('langBtn').textContent = { en: 'LT', lt: 'RU', ru: 'EN' }[lang];
   document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
   refresh();
 }
-$('langBtn').onclick = () => { lang = lang === 'lt' ? 'en' : 'lt'; localStorage.setItem('lang', lang); applyLang(); };
+$('langBtn').onclick = () => { lang = LANGS[(LANGS.indexOf(lang) + 1) % 3]; localStorage.setItem('lang', lang); applyLang(); };
 
 async function api(path, body) {
   const r = await fetch(path, { method: body ? 'POST' : 'GET', headers: { 'X-Veil-Token': TOKEN, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
@@ -69,7 +72,7 @@ function ago(sec) {
   if (d < 90) return t('just now');
   if (d < 3600) return Math.round(d / 60) + ' ' + t('min ago');
   if (d < 86400 * 2) return Math.round(d / 3600) + ' ' + t('h ago');
-  return new Date(sec * 1000).toLocaleDateString(lang === 'lt' ? 'lt-LT' : undefined);
+  return new Date(sec * 1000).toLocaleDateString(LOCALE());
 }
 function toast(m) { const el = $('toast'); el.textContent = m; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => (el.style.display = 'none'), 2200); }
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -79,7 +82,7 @@ async function refresh() {
   let s;
   try { s = await api('/api/status'); } catch { $('stState').innerHTML = `<span class="dot bad"></span>${t('Server stopped')}`; return; }
   last = s;
-  $('subline').textContent = `${t('version')} ${s.version} · ${t('uptime')} ${new Date(s.since * 1000).toLocaleString(lang === 'lt' ? 'lt-LT' : undefined)}`;
+  $('subline').textContent = `${t('version')} ${s.version} · ${t('uptime')} ${new Date(s.since * 1000).toLocaleString(LOCALE())}`;
   $('stState').innerHTML = `<span class="dot on"></span>${t('Running')}`;
   $('stOnline').textContent = `${s.online} / ${s.peers.length}`;
   $('stData').textContent = bytes(s.rx + s.tx);
@@ -181,7 +184,7 @@ async function refreshAds(force) {
   $('abSub').textContent = a.loading ? t('abLoading') : `${a.total.toLocaleString()} ${t('abSub')}`;
   $('abBlocked').textContent = a.blocked.toLocaleString();
   $('abLists').innerHTML = a.lists.map((l) => `<div class="ab-item"><label class="switch"><input type="checkbox" data-list="${esc(l.url)}" ${l.on ? 'checked' : ''}><span></span></label>
-    <div class="grow"><b>${esc(l.name)}</b><small>${l.on ? (l.error ? `<span class="err">${esc(l.error)}</span>` : `${(l.count || 0).toLocaleString()} ${t('names')} · ${t('updated')} ${l.updated ? new Date(l.updated * 1000).toLocaleDateString(lang === 'lt' ? 'lt-LT' : undefined) : '–'}`) : esc(l.url)}</small></div></div>`).join('');
+    <div class="grow"><b>${esc(l.name)}</b><small>${l.on ? (l.error ? `<span class="err">${esc(l.error)}</span>` : `${(l.count || 0).toLocaleString()} ${t('names')} · ${t('updated')} ${l.updated ? new Date(l.updated * 1000).toLocaleDateString(LOCALE()) : '–'}`) : esc(l.url)}</small></div></div>`).join('');
   $('abTop').innerHTML = a.top.length ? a.top.map((x) => `<li><code>${esc(x.name)}</code><span>${x.count}</span></li>`).join('') : `<li class="hint">${t('nothingYet')}</li>`;
   if (!abDirty || force) { $('abAllow').value = (a.allow || []).join('\n'); $('abDeny').value = (a.deny || []).join('\n'); abDirty = false; }
 }
@@ -214,7 +217,7 @@ async function showActivity(key) {
   const p = last.peers.find((x) => x.publicKey === key);
   $('actTitle').textContent = `${p ? p.name : ''} · ${t('Activity')}`;
   const a = await api('/api/activity?key=' + encodeURIComponent(key));
-  $('actLog').innerHTML = a.recent.length ? a.recent.map((e) => `<div class="${e.blocked ? 'bl' : ''}"><time>${new Date(e.t * 1000).toLocaleTimeString(lang === 'lt' ? 'lt-LT' : undefined)}</time><span>${esc(e.name)}${e.blocked ? ` · ${t('blocked')}` : ''}</span></div>`).join('') : `<div class="hint">${t('nothingYet')}</div>`;
+  $('actLog').innerHTML = a.recent.length ? a.recent.map((e) => `<div class="${e.blocked ? 'bl' : ''}"><time>${new Date(e.t * 1000).toLocaleTimeString(LOCALE())}</time><span>${esc(e.name)}${e.blocked ? ` · ${t('blocked')}` : ''}</span></div>`).join('') : `<div class="hint">${t('nothingYet')}</div>`;
   $('actModal').classList.add('on');
 }
 
